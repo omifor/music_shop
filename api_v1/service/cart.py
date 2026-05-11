@@ -1,5 +1,5 @@
 from schemas.cart import CartItemCreate, CartResponse, CartItemUpdate, CartItem
-from typing import List, Dict
+from typing import Dict
 from repositories.product import ProductRepository
 from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
@@ -38,6 +38,7 @@ class CartService:
     def cart_details(self, cart_items: Dict[int, int]) -> CartResponse:
         if not cart_items:
             return CartResponse(items=[], total=0.0, item_count=0)
+        
         items = []
         total = 0.0 
         items_count = 0

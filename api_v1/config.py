@@ -14,10 +14,10 @@ class Settings(BaseSettings):
     # port: int = 5432,
     # dbname: str = 'app-db'
     
-    # database_url: str =  f"postgresql://{user}:{password}@{host}:{port}/{dbname}"
+    # db_url: str =  f"postgresql://{user}:{password}@{host}:{port}/{dbname}"
     db_url: str = "sqlite:///./music_shop.db"
     
-    class Config:
+    class Config:   
         env_file = ".env" 
         
         

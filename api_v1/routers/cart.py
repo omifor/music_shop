@@ -30,7 +30,7 @@ def add_item_to_cart(request: AddItemRequest, db: Session = Depends(get_db))    
     updated_cart = cart_service.add_item_to_cart(request.cart, item)
     return {"cart": updated_cart}
 
-@router.post("", response_model=CartResponse)
+@router.get("", response_model=CartResponse)
 def get_cart(cart_data: Dict[int, int], db: Session = Depends(get_db)):
     cart_service = CartService(db)
     return cart_service.cart_details(cart_data)
