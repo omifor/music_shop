@@ -4,23 +4,20 @@ from database import get_db
 from schemas.product import ProductResponse, ProductListResponse
 from service.product import ProductService
 
-
-
-
-
 router = APIRouter(prefix="/products", tags=["products"])
 
 @router.get("/", response_model=ProductListResponse, status_code=status.HTTP_200_OK)
 def get_products(db: Session = Depends(get_db)):
     service = ProductService(db)
-    return service.get_products()
+    return service.get_all_products()
 
-@router.get("/{product_id}", response_model=ProductResponse, status_code=status.HTTP_200_OK)
-def get_product(product_id: int, db: Session = Depends(get_db)):
-    service = ProductService(db)
-    return service.get_product(product_id)
-
+# /category/{id} must come before /{product_id} to avoid route shadowing
 @router.get("/category/{category_id}", response_model=ProductListResponse, status_code=status.HTTP_200_OK)
 def get_products_by_category(category_id: int, db: Session = Depends(get_db)):
     service = ProductService(db)
     return service.get_product_by_category(category_id)
+
+@router.get("/{product_id}", response_model=ProductResponse, status_code=status.HTTP_200_OK)
+def get_product(product_id: int, db: Session = Depends(get_db)):
+    service = ProductService(db)
+    return service.get_product_by_id(product_id)

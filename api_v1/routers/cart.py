@@ -2,7 +2,7 @@ from typing import Dict
 
 from pydantic import BaseModel
 from service.cart import CartService
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 from schemas.cart import CartItemCreate, CartResponse, CartItemUpdate
 from database import get_db
@@ -24,7 +24,7 @@ class RemoveItemRequest(BaseModel):
     cart: Dict[int, int] = {}
     
 @router.post("/add", response_model=CartResponse)
-def add_item_to_cart(request: AddItemRequest, db: Session = Depends(get_db))    :
+def add_item_to_cart(request: AddItemRequest, db: Session = Depends(get_db)):
     cart_service = CartService(db)
     item = CartItemCreate(product_id=request.product_id, quantity=request.quantity)
     updated_cart = cart_service.add_item_to_cart(request.cart, item)
