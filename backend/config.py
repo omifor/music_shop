@@ -1,4 +1,7 @@
+import os
 from pydantic_settings import BaseSettings
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 class Settings(BaseSettings):
     debug: bool = True
@@ -8,17 +11,10 @@ class Settings(BaseSettings):
         "http://127.0.0.1.5173",
         "http://127.0.0.1.3000",
     ]
-    # host: str ='127.0.0.1',
-    # user: str = 'postgres',
-    # password: str ='Spaceforfamer510',
-    # port: int = 5432,
-    # dbname: str = 'app-db'
-    
-    # db_url: str =  f"postgresql://{user}:{password}@{host}:{port}/{dbname}"
-    db_url: str = "sqlite:///./music_shop.db"
-    
-    class Config:   
-        env_file = ".env" 
-        
-        
-settings =Settings()
+    db_url: str = f"sqlite:///{os.path.join(BASE_DIR, 'music_shop.db')}"
+
+    class Config:
+        env_file = ".env"
+
+
+settings = Settings()
