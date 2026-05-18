@@ -30,6 +30,11 @@ class ProductService:
         product_response = [ProductResponse.model_validate(product.__dict__) for product in products]
         return ProductListResponse(products=product_response, total=len(product_response))
 
+    def search_products(self, query: str) -> ProductListResponse:
+        products = self.product_repository.search(query)
+        product_response = [ProductResponse.model_validate(p.__dict__) for p in products]
+        return ProductListResponse(products=product_response, total=len(product_response))
+
     def create_product(self, product_create: ProductCreate) -> ProductResponse:
         category = self.category_repository.get_by_id(product_create.category_id)
         if not category:

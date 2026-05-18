@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 from database import get_db
 from schemas.product import ProductResponse, ProductListResponse
@@ -11,7 +11,12 @@ def get_products(db: Session = Depends(get_db)):
     service = ProductService(db)
     return service.get_all_products()
 
-# /category/{id} must come before /{product_id} to avoid route shadowing
+# static routes must come before /{product_id} to avoid shadowing
+@router.get("/search", response_model=ProductListResponse, status_code=status.HTTP_200_OK)
+def search_products(q: str = Query(..., min_length=1), db: Session = Depends(get_db)):
+    service = ProductService(db)
+    return service.search_products(q)
+
 @router.get("/category/{category_id}", response_model=ProductListResponse, status_code=status.HTTP_200_OK)
 def get_products_by_category(category_id: int, db: Session = Depends(get_db)):
     service = ProductService(db)

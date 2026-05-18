@@ -16,6 +16,9 @@ export const getProducts = () => http.get<ProductList>('/products/')
 export const getProductsByCategory = (categoryId: number) =>
   http.get<ProductList>(`/products/category/${categoryId}`)
 
+export const searchProducts = (q: string) =>
+  http.get<ProductList>(`/products/search?q=${encodeURIComponent(q)}`)
+
 export const getProduct = (id: number) => http.get<Product>(`/products/${id}`)
 
 // Wallet

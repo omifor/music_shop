@@ -21,6 +21,15 @@ class ProductRepository:
     def by_category_id(self, category_id: int) -> List[Product]:
         return self.db.query(Product).options(joinedload(Product.category)).filter(Product.category_id == category_id).all()
 
+    def search(self, query: str) -> List[Product]:
+        pattern = f"%{query}%"
+        return (
+            self.db.query(Product)
+            .options(joinedload(Product.category))
+            .filter(Product.name.ilike(pattern) | Product.description.ilike(pattern))
+            .all()
+        )
+
     def create(self, product: ProductCreate) -> Product:
         new_product = Product(**product.model_dump())
         self.db.add(new_product)

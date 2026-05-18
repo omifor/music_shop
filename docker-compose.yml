@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./backend
+    container_name: music_shop_backend
+    volumes:
+      - ./backend/music_shop.db:/app/music_shop.db
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: music_shop_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
